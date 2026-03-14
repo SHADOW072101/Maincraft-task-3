@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maincraft-task-2</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">⚡<span>MainCrafts</span></div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutUs.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="submissions.html">Submissions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="submissions">
+        <div class="container">
+          <h2>Contact Form Submissions</h2>
+          <div id="submissionsList">
+            <script>
+              const submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
+              const submissionsList = document.getElementById('submissionsList');
+              if (submissions.length === 0) {
+                submissionsList.innerHTML = '<p>No submissions yet.</p>';
+              } else {
+                submissions.forEach((submission, index) => {
+                  const submissionDiv = document.createElement('div');
+                  submissionDiv.classList.add('submission');
+                  submissionDiv.innerHTML = `
+                    <h3>Submission ${index + 1}</h3>
+                    <p><strong>Name:</strong> ${submission.name}</p>
+                    <p><strong>Email:</strong> ${submission.email}</p>
+                    <p><strong>Message:</strong> ${submission.message}</p>
+                  `;
+                  submissionsList.appendChild(submissionDiv);
+                });
+              }
+            </script>
+          </div>
+        </div>
+      </section>
+    </main>
+    </body>
+</html>

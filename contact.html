@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maincraft-task-2</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+</head>
+<body>
+    <header>
+      <div class="navbar">
+        <div class="logo">⚡<span>MainCrafts</span></div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutUs.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="submissions.html">Submissions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="formContaineer ">
+        <h1>Get in Touch</h1>
+        <p>Have questions or want to learn more about MainCrafts? We're here to help! Fill out the form below, and our team will get back to you as soon as possible.</p>
+        <form name="contactForm" id="contactForm" onsubmit="formValidate()">
+            <h2>Contact Us</h2>
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" autocomplete="name" />
+
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email"/>
+
+            </div>
+            <div>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+            </div>
+        
+        
+        
+            <button type="submit" class='btn'>Submit</button>
+        </form>
+    </div>
+</body>
+<script>
+    function formValidate(){
+        document.getElementById('contactForm').addEventListener('submit', function(event){
+            event.preventDefault();
+        })
+        const name = document.forms['contactForm']['name'].value;
+        const email = document.forms['contactForm']['email'].value;
+        const message = document.forms['contactForm']['message'].value;
+        if (!name || !email || !message){
+            alert('Please fill in all fields')
+            return false;
+        }
+        alert('Thank you for contacting us! We will get back to you soon.')
+        let submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
+        submissions.push({name, email, message});
+        localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+    }
+</script>
+</html>
